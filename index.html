@@ -427,21 +427,18 @@ async function fillAddressFromLocation(){
     try{
       status.textContent = "Mencari nama wilayah dari lokasi...";
       const {latitude, longitude} = position.coords;
-      const endpoint = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&lat="
-        + encodeURIComponent(latitude) + "&lon=" + encodeURIComponent(longitude);
-      const response = await fetch(endpoint, {headers: {"Accept":"application/json"}});
-      if(!response.ok) throw new Error("Layanan pencarian alamat sedang tidak tersedia.");
+      const endpoint = "https://api.bigdatacloud.net/data/reverse-geocode-client?latitude="
+        + encodeURIComponent(latitude) + "&longitude=" + encodeURIComponent(longitude) + "&localityLanguage=id";
+      const response = await fetch(endpoint);
+      if(!response.ok) throw new Error("Layanan pencarian nama wilayah gagal merespons (HTTP " + response.status + ").");
       const data = await response.json();
-      const a = data.address || {};
       const parts = [
-        a.city_district,
-        a.village || a.hamlet,
-        a.suburb || a.neighbourhood,
-        a.town || a.city || a.municipality,
-        a.county,
-        a.state
+        data.locality,
+        data.city,
+        data.principalSubdivision,
+        data.countryName
       ].filter(Boolean).filter((value,index,array)=>array.findIndex(x=>x.toLowerCase()===value.toLowerCase())===index);
-      if(!parts.length) throw new Error("Nama wilayah tidak ditemukan. Silakan isi alamat secara manual.");
+      if(!parts.length) throw new Error("Nama wilayah tidak ditemukan dari koordinat ini. Silakan isi alamat manual.");
       field.value = parts.join(", ");
       field.dispatchEvent(new Event("input", {bubbles:true}));
       status.textContent = "Lokasi terisi: " + field.value + ". Periksa dan lengkapi detail rumah jika perlu.";
@@ -458,7 +455,7 @@ async function fillAddressFromLocation(){
       2: "Lokasi perangkat tidak tersedia. Coba lagi atau isi alamat manual.",
       3: "Permintaan lokasi terlalu lama. Coba lagi."
     };
-    status.textContent = messages[error.code] || "Lokasi tidak dapat diakses. Silakan isi alamat manual.";
+    status.textContent = messages[error.code] || ("Lokasi gagal diambil: " + (error.message || "kesalahan tidak diketahui") + ". Silakan isi alamat manual.");
     button.disabled = false;
     button.textContent = "⌖ Gunakan Lokasi Saya";
   }, {enableHighAccuracy:true, timeout:15000, maximumAge:60000});
