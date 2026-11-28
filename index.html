@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BrownieNara — Toko Brownies Premium</title>
+<title>Br0wnies — Brownies Premium</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -171,6 +171,11 @@ footer a{color:var(--gold)}
 .qty{display:flex;align-items:center;gap:10px}
 .qty button{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--cream-2);background:#fff;cursor:pointer;font-weight:800;color:var(--cocoa-800)}
 .drawer-foot{padding:24px;border-top:1px solid var(--cream-2)}
+.checkout-fields{display:grid;gap:7px;margin:14px 0 18px}
+.checkout-fields label{font-size:.78rem;font-weight:800;color:var(--cocoa-800);margin-top:5px}
+.checkout-fields input,.checkout-fields textarea,.checkout-fields select{width:100%;border:1px solid #dfd0bd;border-radius:10px;background:#fffaf3;padding:11px 12px;font:500 .88rem "Plus Jakarta Sans",sans-serif;color:var(--cocoa-950);outline:none}
+.checkout-fields input:focus,.checkout-fields textarea:focus,.checkout-fields select:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(201,123,61,.12)}
+.checkout-fields textarea{resize:vertical;min-height:54px}
 .total-row{display:flex;justify-content:space-between;font-weight:800;margin-bottom:16px;font-size:1.05rem}
 .checkout-btn{width:100%;background:var(--cocoa-950);color:var(--gold);border:none;padding:16px;border-radius:100px;font-weight:800;font-size:1rem;cursor:pointer;transition:.3s;font-family:'Plus Jakarta Sans',sans-serif}
 .checkout-btn:hover{background:var(--caramel);color:#fff}
@@ -210,7 +215,7 @@ footer a{color:var(--gold)}
 
 <!-- NAV -->
 <nav id="nav">
-  <a href="#" class="logo">Brownie<span>Nara</span></a>
+  <a href="#" class="logo">Br0w<span>nies</span></a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#menu">Menu</a></li>
     <li><a href="#why">Keunggulan</a></li>
@@ -228,15 +233,15 @@ footer a{color:var(--gold)}
   <div>
     <div class="hero-badge">✨ Best Seller Sejak 2018</div>
     <h1>Brownies Premium,<br><em>Lumer di Setiap</em><br>Gigitannya.</h1>
-    <p>Dibuat dari cokelat Belgia asli dengan butter premium. Panggang fresh setiap pagi, dikirim hangat sampai depan pintu Anda.</p>
+    <p>Brownies pilihan dengan tekstur lembut dan rasa cokelat yang kaya. Pilih varian favorit, lalu pesan dengan mudah melalui WhatsApp.</p>
     <div class="hero-cta">
       <a href="#menu"><button class="btn-primary">Lihat Menu 🍫</button></a>
       <a href="#order"><button class="btn-ghost">Pesan Sekarang</button></a>
     </div>
     <div class="hero-stats">
-      <div><strong>25rb+</strong><small>Pelanggan Puas</small></div>
-      <div><strong>4.9★</strong><small>Rating Google</small></div>
-      <div><strong>20 menit</strong><small>Kirim Hangat</small></div>
+      <div><strong>Fresh</strong><small>Dibuat berdasarkan pesanan</small></div>
+      <div><strong>6</strong><small>Varian brownies</small></div>
+      <div><strong>COD</strong><small>Opsi pembayaran</small></div>
     </div>
   </div>
   <div class="brownie-stage">
@@ -260,7 +265,7 @@ footer a{color:var(--gold)}
   <div class="section-head reveal">
     <div class="tag">Menu Andalan</div>
     <h2>Pilih Favoritmu, <em>Sulit Menolaknya.</em></h2>
-    <p>Semua brownies dipanggang fresh setelah kamu pesan. Tanpa pengawet, tanpa perisa buatan.</p>
+    <p>Temukan pilihan brownies untuk menemani waktu santai atau menjadi hadiah untuk orang terdekat.</p>
   </div>
   <div class="menu-grid" id="menuGrid"></div>
 </section>
@@ -268,53 +273,42 @@ footer a{color:var(--gold)}
 <!-- WHY -->
 <section class="why" id="why">
   <div class="section-head reveal">
-    <div class="tag" style="color:var(--gold)">Kenapa BrownieNara?</div>
-    <h2>Kualitas yang Bisa <em style="color:var(--gold)">Kamu Rasakan.</em></h2>
-    <p>Kami tidak kompromi soal bahan dan proses — dari oven hingga ke tanganmu.</p>
+    <div class="tag" style="color:var(--gold)">Kenapa Br0wnies?</div>
+    <h2>Pilihan Brownies <em style="color:var(--gold)">Untuk Setiap Momen.</em></h2>
+    <p>Pilih varian favorit dan tentukan cara pembayaran saat checkout.</p>
   </div>
   <div class="why-grid">
-    <div class="why-card reveal"><div class="icon">🍫</div><h3>Cokelat Belgia 54%</h3><p>Couverture chocolate asli, bukan cokelat compound. Rasanya pekat, aromanya harum.</p></div>
-    <div class="why-card reveal"><div class="icon">🔥</div><h3>Dipanggang Fresh</h3><p>Tidak ada stok lama. Brownies masuk oven begitu pesananmu masuk.</p></div>
-    <div class="why-card reveal"><div class="icon">🚚</div><h3>Kirim Hangat</h3><p>Dikemas dalam insulated box, tiba di rumahmu masih hangat maksimal 20 menit.</p></div>
-    <div class="why-card reveal"><div class="icon">💝</div><h3>Hampers Eksklusif</h3><p>Packing kayu premium dengan pita satin. Siap jadi hadiah tanpa repot bungkus.</p></div>
+    <div class="why-card reveal"><div class="icon">01</div><h3>Pilihan Variasi</h3><p>Beragam rasa brownies untuk dipilih sesuai selera.</p></div>
+    <div class="why-card reveal"><div class="icon">02</div><h3>Pesan Praktis</h3><p>Susun pesanan dari katalog dan lanjutkan checkout melalui WhatsApp.</p></div>
+    <div class="why-card reveal"><div class="icon">03</div><h3>Pembayaran Fleksibel</h3><p>Pilih COD atau transfer bank. Konfirmasi pembayaran dilakukan melalui WhatsApp.</p></div>
+    <div class="why-card reveal"><div class="icon">04</div><h3>Bantuan CS</h3><p>Hubungi customer service untuk bertanya tentang produk dan pesanan.</p></div><h3>Hampers Eksklusif</h3><p>Packing kayu premium dengan pita satin. Siap jadi hadiah tanpa repot bungkus.</p></div>
   </div>
 </section>
 
 <!-- TESTIMONIALS -->
 <section id="testi">
   <div class="section-head reveal">
-    <div class="tag">Kata Mereka</div>
-    <h2>25.000+ Pelanggan <em>Sudah Buktikan.</em></h2>
+    <div class="tag">Layanan Pemesanan</div>
+    <h2>Pesan dengan <em>Mudah dan Praktis.</em></h2>
+    <p>Pilih produk, masukkan ke keranjang, lalu kirim detail pesanan melalui WhatsApp.</p>
   </div>
   <div class="testi-grid">
-    <div class="testi reveal">
-      <div class="stars">★★★★★</div>
-      <p>Pesannya jam 9 pagi, jam 9.20 sudah sampai dan MASIH HANGAT. Fudgy-nya juara banget, nggak terlalu manis. Auto langganan tiap minggu!</p>
-      <div class="testi-author"><div class="avatar" style="background:#c97b3d">SR</div><div><strong>Salsabila R.</strong><small>Jakarta Selatan</small></div></div>
-    </div>
-    <div class="testi reveal">
-      <div class="stars">★★★★★</div>
-      <p>Pesan 50 box buat hampers kantor. Packaging-nya bikin kantor sebelah nanya-nanya. Worth every rupiah, klien-klien kami suka semua.</p>
-      <div class="testi-author"><div class="avatar" style="background:#5a3620">DP</div><div><strong>Dimas P.</strong><small>Bandung</small></div></div>
-    </div>
-    <div class="testi reveal">
-      <div class="stars">★★★★★</div>
-      <p>Sea salt caramel-nya BIKIN NAGA. Perpaduan asin-manisnya pas banget. Anak saya yang biasa pelit bilang "beli lagi dong ma".</p>
-      <div class="testi-author"><div class="avatar" style="background:#e8b04b;color:#2a1810">AN</div><div><strong>Ayu N.</strong><small>Surabaya</small></div></div>
-    </div>
+    <div class="testi reveal"><div class="stars">01</div><p>Pilih varian brownies dan jumlah yang ingin dipesan.</p><div class="testi-author"><div><strong>Pilih Produk</strong><small>Katalog Br0wnies</small></div></div></div>
+    <div class="testi reveal"><div class="stars">02</div><p>Isi informasi pembeli, alamat, dan metode pembayaran.</p><div class="testi-author"><div><strong>Isi Detail</strong><small>COD atau transfer</small></div></div></div>
+    <div class="testi reveal"><div class="stars">03</div><p>Kirim pesanan ke WhatsApp untuk konfirmasi dari penjual.</p><div class="testi-author"><div><strong>Konfirmasi</strong><small>WhatsApp Checkout</small></div></div></div>
   </div>
 </section>
 
 <!-- CTA -->
 <section class="cta reveal" id="order" style="padding-left:6vw;padding-right:6vw">
-  <h2>Lapar? Brownies Hangat<br>Cuma 20 Menit Lagi. 🍫</h2>
-  <p>Pesan sekarang lewat WhatsApp atau langsung ambil di toko. Open setiap hari 08.00–21.00.</p>
-  <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"><button class="btn-primary btn-light" style="background:var(--cocoa-950);color:var(--gold)">💬 Pesan via WhatsApp</button></a>
+  <h2>Siap Memesan<br>Brownies Favoritmu?</h2>
+  <p>Ada pertanyaan tentang produk atau pesanan? Hubungi customer service Br0wnies melalui WhatsApp.</p>
+  <a href="https://wa.me/6285123107523" target="_blank" rel="noopener"><button class="btn-primary btn-light" style="background:var(--cocoa-950);color:var(--gold)">💬 Pesan via WhatsApp</button></a>
 </section>
 
 <footer>
   <div class="logo">Brownie<span>Nara</span></div>
-  <p>Jl. Cokelat No. 54, Jakarta Selatan · Buka setiap hari 08.00–21.00<br>© 2026 BrownieNara · <a href="#">Instagram</a> · <a href="#">TikTok</a></p>
+  <p>Customer Service Br0wnies · <a href="https://wa.me/6285123107523" target="_blank" rel="noopener">WhatsApp</a><br>© 2026 Br0wnies</p>
 </footer>
 
 <!-- CART -->
@@ -327,11 +321,18 @@ footer a{color:var(--gold)}
   <div class="drawer-items" id="cartItems"><div class="empty-cart">Keranjang masih kosong.<br>Yuk pilih brownies favoritmu! 🍫</div></div>
   <div class="drawer-foot" id="drawerFoot" style="display:none">
     <div class="total-row"><span>Total</span><span id="cartTotal">Rp 0</span></div>
-    <a href="https://wa.me/6281234567890" target="_blank" rel="noopener"><button class="checkout-btn">Checkout via WhatsApp →</button></a>
+    <div class="checkout-fields">
+      <label for="buyerName">Nama pembeli</label><input id="buyerName" type="text" placeholder="Nama lengkap" autocomplete="name" required>
+      <label for="buyerPhone">Nomor telepon</label><input id="buyerPhone" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel">
+      <label for="buyerAddress">Alamat pengiriman</label><textarea id="buyerAddress" rows="2" placeholder="Alamat lengkap (isi jika diantar)"></textarea>
+      <label for="paymentMethod">Metode pembayaran</label><select id="paymentMethod"><option value="COD">COD (Bayar saat pesanan diterima)</option><option value="Transfer Bank">Transfer bank (konfirmasi via WhatsApp)</option></select>
+      <label for="orderNote">Catatan pesanan</label><textarea id="orderNote" rows="2" placeholder="Catatan tambahan (opsional)"></textarea>
+    </div>
+    <button class="checkout-btn" onclick="checkoutWhatsApp()">Checkout via WhatsApp →</button>
   </div>
 </aside>
 
-<a class="wa-float" href="https://wa.me/6281234567890" target="_blank" rel="noopener" title="Chat WhatsApp">💬</a>
+<a class="wa-float" href="https://wa.me/6285123107523" target="_blank" rel="noopener" title="Chat WhatsApp">💬</a>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -406,6 +407,41 @@ function renderCart(){
   }).join("");
   document.getElementById('cartTotal').textContent = fmt(total);
   foot.style.display = "block";
+}
+
+function checkoutWhatsApp(){
+  const items = Object.entries(cart);
+  if(!items.length){ toast("Keranjang masih kosong."); return; }
+  const name = document.getElementById("buyerName").value.trim();
+  const phone = document.getElementById("buyerPhone").value.trim();
+  const address = document.getElementById("buyerAddress").value.trim();
+  const payment = document.getElementById("paymentMethod").value;
+  const note = document.getElementById("orderNote").value.trim();
+  if(!name){ toast("Isi nama pembeli terlebih dahulu."); document.getElementById("buyerName").focus(); return; }
+  let total = 0;
+  const lines = items.map(([id,q])=>{
+    const p = PRODUCTS.find(x=>x.id==id);
+    const subtotal = p.price*q;
+    total += subtotal;
+    return `- ${p.name} x${q} = ${fmt(subtotal)}`;
+  });
+  const message = [
+    "*PESANAN BR0WNIES*",
+    "",
+    `Nama: ${name}`,
+    `Nomor telepon: ${phone || "-"}`,
+    `Alamat: ${address || "Belum diisi / ambil sendiri"}`,
+    "",
+    "*Detail pesanan*",
+    ...lines,
+    "",
+    `*Total: ${fmt(total)}*`,
+    `Pembayaran: ${payment}`,
+    `Catatan: ${note || "-"}`,
+    "",
+    "Mohon konfirmasi ketersediaan produk dan instruksi pembayaran. Terima kasih."
+  ].join("\\n");
+  window.open("https://wa.me/6285123107523?text="+encodeURIComponent(message),"_blank","noopener");
 }
 
 function toggleDrawer(open){
