@@ -176,6 +176,10 @@ footer a{color:var(--gold)}
 .checkout-fields input,.checkout-fields textarea,.checkout-fields select{width:100%;border:1px solid #dfd0bd;border-radius:10px;background:#fffaf3;padding:11px 12px;font:500 .88rem "Plus Jakarta Sans",sans-serif;color:var(--cocoa-950);outline:none}
 .checkout-fields input:focus,.checkout-fields textarea:focus,.checkout-fields select:focus{border-color:var(--caramel);box-shadow:0 0 0 3px rgba(201,123,61,.12)}
 .checkout-fields textarea{resize:vertical;min-height:54px}
+.location-btn{width:100%;margin-top:7px;padding:10px 12px;border:1px solid var(--caramel);border-radius:10px;background:#fff4e6;color:var(--cocoa-800);font:700 .82rem "Plus Jakarta Sans",sans-serif;cursor:pointer;transition:.2s}
+.location-btn:hover{background:#f3dfc8}
+.location-status{font-size:.75rem;color:#806b59;line-height:1.45;min-height:1em;margin-top:5px}
+.location-btn:disabled{opacity:.6;cursor:wait}
 .total-row{display:flex;justify-content:space-between;font-weight:800;margin-bottom:16px;font-size:1.05rem}
 .checkout-btn{width:100%;background:var(--cocoa-950);color:var(--gold);border:none;padding:16px;border-radius:100px;font-weight:800;font-size:1rem;cursor:pointer;transition:.3s;font-family:'Plus Jakarta Sans',sans-serif}
 .checkout-btn:hover{background:var(--caramel);color:#fff}
@@ -322,6 +326,8 @@ footer a{color:var(--gold)}
       <label for="buyerName">Nama pembeli</label><input id="buyerName" type="text" placeholder="Nama lengkap" autocomplete="name" required>
       <label for="buyerPhone">Nomor telepon</label><input id="buyerPhone" type="tel" placeholder="08xxxxxxxxxx" autocomplete="tel">
       <label for="buyerAddress">Alamat pengiriman</label><textarea id="buyerAddress" rows="2" placeholder="Alamat lengkap (isi jika diantar)"></textarea>
+      <button class="location-btn" id="shareLocationBtn" type="button" onclick="fillAddressFromLocation()">⌖ Gunakan Lokasi Saya</button>
+      <div class="location-status" id="locationStatus" aria-live="polite">Lokasi akan diubah menjadi nama wilayah/alamat, bukan link peta.</div>
       <label for="paymentMethod">Metode pembayaran</label><select id="paymentMethod"><option value="COD">COD (Bayar saat pesanan diterima)</option><option value="Transfer Bank">Transfer bank (konfirmasi via WhatsApp)</option></select>
       <label for="orderNote">Catatan pesanan</label><textarea id="orderNote" rows="2" placeholder="Catatan tambahan (opsional)"></textarea>
     </div>
@@ -404,6 +410,58 @@ function renderCart(){
   }).join("");
   document.getElementById('cartTotal').textContent = fmt(total);
   foot.style.display = "block";
+}
+
+async function fillAddressFromLocation(){
+  const button = document.getElementById("shareLocationBtn");
+  const status = document.getElementById("locationStatus");
+  const field = document.getElementById("buyerAddress");
+  if(!navigator.geolocation){
+    status.textContent = "Browser ini tidak mendukung akses lokasi. Silakan isi alamat manual.";
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Mengambil lokasi...";
+  status.textContent = "Menunggu izin lokasi dari perangkat...";
+  navigator.geolocation.getCurrentPosition(async position => {
+    try{
+      status.textContent = "Mencari nama wilayah dari lokasi...";
+      const {latitude, longitude} = position.coords;
+      const endpoint = "https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&lat="
+        + encodeURIComponent(latitude) + "&lon=" + encodeURIComponent(longitude);
+      const response = await fetch(endpoint, {headers: {"Accept":"application/json"}});
+      if(!response.ok) throw new Error("Layanan pencarian alamat sedang tidak tersedia.");
+      const data = await response.json();
+      const a = data.address || {};
+      const parts = [
+        a.city_district,
+        a.village || a.hamlet,
+        a.suburb || a.neighbourhood,
+        a.town || a.city || a.municipality,
+        a.county,
+        a.state
+      ].filter(Boolean).filter((value,index,array)=>array.findIndex(x=>x.toLowerCase()===value.toLowerCase())===index);
+      if(!parts.length) throw new Error("Nama wilayah tidak ditemukan. Silakan isi alamat secara manual.");
+      field.value = parts.join(", ");
+      field.dispatchEvent(new Event("input", {bubbles:true}));
+      status.textContent = "Lokasi terisi: " + field.value + ". Periksa dan lengkapi detail rumah jika perlu.";
+      toast("Alamat dari lokasi berhasil diisi.");
+    }catch(error){
+      status.textContent = (error.message || "Gagal membaca nama wilayah.") + " Silakan isi alamat manual.";
+    }finally{
+      button.disabled = false;
+      button.textContent = "⌖ Gunakan Lokasi Saya";
+    }
+  }, error => {
+    const messages = {
+      1: "Izin lokasi ditolak. Aktifkan izin lokasi browser atau isi alamat manual.",
+      2: "Lokasi perangkat tidak tersedia. Coba lagi atau isi alamat manual.",
+      3: "Permintaan lokasi terlalu lama. Coba lagi."
+    };
+    status.textContent = messages[error.code] || "Lokasi tidak dapat diakses. Silakan isi alamat manual.";
+    button.disabled = false;
+    button.textContent = "⌖ Gunakan Lokasi Saya";
+  }, {enableHighAccuracy:true, timeout:15000, maximumAge:60000});
 }
 
 function checkoutWhatsApp(){
